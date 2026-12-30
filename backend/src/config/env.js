@@ -19,6 +19,8 @@ const env = {
   maxResumeSizeBytes: Number(process.env.MAX_RESUME_SIZE_BYTES) || 5 * 1024 * 1024,
   uploadDir: process.env.UPLOAD_DIR
     ? path.resolve(process.env.UPLOAD_DIR)
+    : process.env.VERCEL
+    ? '/tmp/uploads'
     : path.resolve(__dirname, '../../uploads'),
 };
 
